@@ -1,0 +1,42 @@
+--- ~/pft-work/wt_pf28/scripts/testnet-monitor-snapshot	2026-11-28 11:12:02
++++ scripts/testnet-monitor-snapshot	2026-11-28 11:13:06
+@@ -521,6 +521,27 @@
+             "fee_burn_total": orchard_counters.get("fee_burn_total"),
+         },
+     }
++
++
++def proof_history_absent(monitor: dict[str, Any]) -> bool:
++    """True only for a host whose privacy path was never exercised.
++
++    A zeroed proof-latency pair alone is not enough: proof_latency_metrics.json
++    is node-local and not part of SNAPSHOT_FILES, so a node restored onto a
++    chain with Orchard activity also reads 0/0. Require the public Orchard
++    pool counters to be exactly zero as well; anything else keeps warning.
++    """
++    proofs = monitor.get("proofs", {})
++    pool = monitor.get("orchard_pool", {})
++    return all(
++        type(value) is int and value == 0
++        for value in (
++            proofs.get("last_verify_micros"),
++            proofs.get("last_observed_unix_ms"),
++            pool.get("output_count"),
++            pool.get("nullifier_count"),
++        )
++    )
+ 
+ 
+ def monitor_checks(
+@@ -634,10 +655,7 @@
+             isinstance(monitor.get("proofs", {}).get("last_verify_micros"), int)
+             and monitor["proofs"]["last_verify_micros"] > 0
+         )
+-        and not (
+-            monitor.get("proofs", {}).get("last_verify_micros") == 0
+-            and monitor.get("proofs", {}).get("last_observed_unix_ms") == 0
+-        )
++        and not proof_history_absent(monitor)
+         for monitor in monitors
+     )
+     if proof_latency_unavailable:

@@ -1,0 +1,1 @@
+{"author":{"id":"MDQ6VXNlcjcyODIzOTYx","is_bot":false,"login":"wizbubba1","name":"wizbubba"},"comments":[],"createdAt":"2026-08-07T14:48:36Z","number":28,"state":"OPEN","title":"bug: `testnet-monitor-snapshot-smoke` cannot pass on a fresh, transparent-only host (`proof_latency_unavailable` always warns)"}

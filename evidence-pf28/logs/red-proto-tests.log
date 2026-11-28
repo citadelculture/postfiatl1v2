@@ -1,0 +1,83 @@
+test_alert_event_spool_is_private_durable_and_contains_semantics (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_alert_event_spool_is_private_durable_and_contains_semantics) ... ok
+test_alert_event_spool_rejects_symlink_directory (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_alert_event_spool_rejects_symlink_directory) ... ok
+test_case1_fresh_transparent_only_host_is_ok (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_case1_fresh_transparent_only_host_is_ok) ... ok
+test_case2_degraded_real_proof_latency_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_case2_degraded_real_proof_latency_still_warns) ... ok
+test_case3_genuine_critical_still_fails_on_transparent_host (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_case3_genuine_critical_still_fails_on_transparent_host) ... ok
+test_endpoint_monitor_reads_metrics_from_their_actual_sections (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_endpoint_monitor_reads_metrics_from_their_actual_sections) ... ok
+test_finite_ordered_latency_thresholds_reach_network_step (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_finite_ordered_latency_thresholds_reach_network_step) ... ok
+test_high_rpc_latency_alerts_with_valid_thresholds (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_high_rpc_latency_alerts_with_valid_thresholds) ... ok
+test_nonfinite_latency_thresholds_rejected_before_network (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_nonfinite_latency_thresholds_rejected_before_network) ... ok
+test_operational_thresholds_fail_closed (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_operational_thresholds_fail_closed) ... ok
+test_proof_latency_all_zero_no_history_stays_ok (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_proof_latency_all_zero_no_history_stays_ok) ... ok
+test_proof_latency_distinguishes_no_history_from_unavailable (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_proof_latency_distinguishes_no_history_from_unavailable) ... ok
+test_proof_latency_thresholds_apply_across_endpoints (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_proof_latency_thresholds_apply_across_endpoints) ... ok
+test_proof_latency_unavailable_when_any_endpoint_lacks_valid_timing (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_proof_latency_unavailable_when_any_endpoint_lacks_valid_timing) ... ok
+test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) ... 
+  test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={'ok': True, 'output_count': 2, 'nullifier_count': 0}) ... FAIL
+  test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={'ok': True, 'output_count': 2, 'nullifier_count': 1}) ... FAIL
+  test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={'ok': True, 'output_count': None, 'nullifier_count': None}) ... FAIL
+  test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={}) ... FAIL
+test_alert_event_spool_is_private_durable_and_contains_semantics (tests.test_monitor_snapshot.MonitorSnapshotTest.test_alert_event_spool_is_private_durable_and_contains_semantics) ... ok
+test_alert_event_spool_rejects_symlink_directory (tests.test_monitor_snapshot.MonitorSnapshotTest.test_alert_event_spool_rejects_symlink_directory) ... ok
+test_endpoint_monitor_reads_metrics_from_their_actual_sections (tests.test_monitor_snapshot.MonitorSnapshotTest.test_endpoint_monitor_reads_metrics_from_their_actual_sections) ... ok
+test_finite_ordered_latency_thresholds_reach_network_step (tests.test_monitor_snapshot.MonitorSnapshotTest.test_finite_ordered_latency_thresholds_reach_network_step) ... ok
+test_high_rpc_latency_alerts_with_valid_thresholds (tests.test_monitor_snapshot.MonitorSnapshotTest.test_high_rpc_latency_alerts_with_valid_thresholds) ... ok
+test_nonfinite_latency_thresholds_rejected_before_network (tests.test_monitor_snapshot.MonitorSnapshotTest.test_nonfinite_latency_thresholds_rejected_before_network) ... ok
+test_operational_thresholds_fail_closed (tests.test_monitor_snapshot.MonitorSnapshotTest.test_operational_thresholds_fail_closed) ... ok
+test_proof_latency_all_zero_no_history_stays_ok (tests.test_monitor_snapshot.MonitorSnapshotTest.test_proof_latency_all_zero_no_history_stays_ok) ... ok
+test_proof_latency_distinguishes_no_history_from_unavailable (tests.test_monitor_snapshot.MonitorSnapshotTest.test_proof_latency_distinguishes_no_history_from_unavailable) ... ok
+test_proof_latency_thresholds_apply_across_endpoints (tests.test_monitor_snapshot.MonitorSnapshotTest.test_proof_latency_thresholds_apply_across_endpoints) ... ok
+test_proof_latency_unavailable_when_any_endpoint_lacks_valid_timing (tests.test_monitor_snapshot.MonitorSnapshotTest.test_proof_latency_unavailable_when_any_endpoint_lacks_valid_timing) ... ok
+
+======================================================================
+FAIL: test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={'ok': True, 'output_count': 2, 'nullifier_count': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/pft-work/task_pf28/proto/python/tests/test_monitor_snapshot.py", line 549, in test_residual_zeroed_proofs_with_shielded_pool_history_still_warns
+    self.assertEqual(report["status"], "warning")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'warning'
+- ok
++ warning
+
+
+======================================================================
+FAIL: test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={'ok': True, 'output_count': 2, 'nullifier_count': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/pft-work/task_pf28/proto/python/tests/test_monitor_snapshot.py", line 549, in test_residual_zeroed_proofs_with_shielded_pool_history_still_warns
+    self.assertEqual(report["status"], "warning")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'warning'
+- ok
++ warning
+
+
+======================================================================
+FAIL: test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={'ok': True, 'output_count': None, 'nullifier_count': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/pft-work/task_pf28/proto/python/tests/test_monitor_snapshot.py", line 549, in test_residual_zeroed_proofs_with_shielded_pool_history_still_warns
+    self.assertEqual(report["status"], "warning")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'warning'
+- ok
++ warning
+
+
+======================================================================
+FAIL: test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/pft-work/task_pf28/proto/python/tests/test_monitor_snapshot.py", line 549, in test_residual_zeroed_proofs_with_shielded_pool_history_still_warns
+    self.assertEqual(report["status"], "warning")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'warning'
+- ok
++ warning
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.068s
+
+FAILED (failures=4)

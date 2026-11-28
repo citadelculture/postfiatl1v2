@@ -1,0 +1,53 @@
+..............FFFF...........
+======================================================================
+FAIL: test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={'ok': True, 'output_count': 2, 'nullifier_count': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/pft-work/task_pf28/mut/python/tests/test_monitor_snapshot.py", line 550, in test_residual_zeroed_proofs_with_shielded_pool_history_still_warns
+    self.assertEqual(report["status"], "warning")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'warning'
+- ok
++ warning
+
+
+======================================================================
+FAIL: test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={'ok': True, 'output_count': 2, 'nullifier_count': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/pft-work/task_pf28/mut/python/tests/test_monitor_snapshot.py", line 550, in test_residual_zeroed_proofs_with_shielded_pool_history_still_warns
+    self.assertEqual(report["status"], "warning")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'warning'
+- ok
++ warning
+
+
+======================================================================
+FAIL: test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={'ok': True, 'output_count': None, 'nullifier_count': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/pft-work/task_pf28/mut/python/tests/test_monitor_snapshot.py", line 550, in test_residual_zeroed_proofs_with_shielded_pool_history_still_warns
+    self.assertEqual(report["status"], "warning")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'warning'
+- ok
++ warning
+
+
+======================================================================
+FAIL: test_residual_zeroed_proofs_with_shielded_pool_history_still_warns (tests.test_monitor_snapshot.Issue28TransparentOnlyRegressionTest.test_residual_zeroed_proofs_with_shielded_pool_history_still_warns) (pool={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/pft-work/task_pf28/mut/python/tests/test_monitor_snapshot.py", line 550, in test_residual_zeroed_proofs_with_shielded_pool_history_still_warns
+    self.assertEqual(report["status"], "warning")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'warning'
+- ok
++ warning
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.080s
+
+FAILED (failures=4)

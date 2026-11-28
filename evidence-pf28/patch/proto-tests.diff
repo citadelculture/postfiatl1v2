@@ -1,0 +1,75 @@
+--- ~/pft-work/wt_pf28/python/tests/test_monitor_snapshot.py	2026-11-28 11:12:02
++++ python/tests/test_monitor_snapshot.py	2026-11-28 11:13:06
+@@ -73,6 +73,7 @@
+                 "last_verify_micros": 1000,
+                 "last_observed_unix_ms": 1000,
+             },
++            "orchard_pool": {"ok": True, "output_count": 0, "nullifier_count": 0},
+             "rpc": {
+                 "active_connections": 1,
+                 "active_connection_limit": 64,
+@@ -487,3 +488,64 @@
+ 
+ if __name__ == "__main__":
+     unittest.main()
++
++
++class Issue28TransparentOnlyRegressionTest(MonitorSnapshotTest):
++    """Issue #28 three-case plan plus the snapshot-restore residual."""
++
++    NO_PROOF_HISTORY = {"last_verify_micros": 0, "last_observed_unix_ms": 0}
++    EMPTY_POOL = {"ok": True, "output_count": 0, "nullifier_count": 0}
++
++    def transparent_only(self, **overrides: object) -> dict[str, object]:
++        values: dict[str, object] = {
++            "proofs": dict(self.NO_PROOF_HISTORY),
++            "orchard_pool": dict(self.EMPTY_POOL),
++        }
++        values.update(overrides)
++        return self.monitor(**values)
++
++    def test_case1_fresh_transparent_only_host_is_ok(self) -> None:
++        report = self.checks(self.transparent_only())
++        self.assertEqual(report["status"], "ok")
++        self.assertTrue(report["monitor_ok"])
++        self.assertNotIn("proof_latency_unavailable", report["warnings"])
++
++    def test_case2_degraded_real_proof_latency_still_warns(self) -> None:
++        warn = self.checks(
++            self.monitor(proofs={"last_verify_micros": 5_000_001, "last_observed_unix_ms": 1000})
++        )
++        self.assertEqual(warn["status"], "warning")
++        self.assertIn("proof_verify_latency_warn", warn["warnings"])
++        critical = self.checks(
++            self.monitor(proofs={"last_verify_micros": 15_000_001, "last_observed_unix_ms": 1000})
++        )
++        self.assertEqual(critical["status"], "critical")
++        self.assertIn("proof_verify_latency_critical", critical["criticals"])
++
++    def test_case3_genuine_critical_still_fails_on_transparent_host(self) -> None:
++        for overrides, code in (
++            ({"block_height": None}, "height_unavailable"),
++            ({"rpc_latency": {"p95_ms": 5001.0}}, "rpc_latency_p95_critical"),
++            ({"mempool": {"pending_count": 1001}}, "mempool_pending_critical"),
++        ):
++            with self.subTest(code=code):
++                report = self.checks(self.transparent_only(**overrides))
++                self.assertEqual(report["status"], "critical")
++                self.assertFalse(report["monitor_ok"])
++                self.assertIn(code, report["criticals"])
++
++    def test_residual_zeroed_proofs_with_shielded_pool_history_still_warns(self) -> None:
++        # proof_latency_metrics.json is node-local and not in SNAPSHOT_FILES, so a
++        # node restored from a snapshot of a chain with Orchard activity also
++        # reads 0/0. That is "privacy path exercised, latency unmeasured", not
++        # "never exercised", and must keep warning.
++        for pool in (
++            {"ok": True, "output_count": 2, "nullifier_count": 0},
++            {"ok": True, "output_count": 2, "nullifier_count": 1},
++            {"ok": True, "output_count": None, "nullifier_count": None},
++            {},
++        ):
++            with self.subTest(pool=pool):
++                report = self.checks(self.transparent_only(orchard_pool=pool))
++                self.assertEqual(report["status"], "warning")
++                self.assertIn("proof_latency_unavailable", report["warnings"])

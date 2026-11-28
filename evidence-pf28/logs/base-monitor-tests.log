@@ -1,0 +1,16 @@
+test_alert_event_spool_is_private_durable_and_contains_semantics (tests.test_monitor_snapshot.MonitorSnapshotTest.test_alert_event_spool_is_private_durable_and_contains_semantics) ... ok
+test_alert_event_spool_rejects_symlink_directory (tests.test_monitor_snapshot.MonitorSnapshotTest.test_alert_event_spool_rejects_symlink_directory) ... ok
+test_endpoint_monitor_reads_metrics_from_their_actual_sections (tests.test_monitor_snapshot.MonitorSnapshotTest.test_endpoint_monitor_reads_metrics_from_their_actual_sections) ... ok
+test_finite_ordered_latency_thresholds_reach_network_step (tests.test_monitor_snapshot.MonitorSnapshotTest.test_finite_ordered_latency_thresholds_reach_network_step) ... ok
+test_high_rpc_latency_alerts_with_valid_thresholds (tests.test_monitor_snapshot.MonitorSnapshotTest.test_high_rpc_latency_alerts_with_valid_thresholds) ... ok
+test_nonfinite_latency_thresholds_rejected_before_network (tests.test_monitor_snapshot.MonitorSnapshotTest.test_nonfinite_latency_thresholds_rejected_before_network) ... ok
+test_operational_thresholds_fail_closed (tests.test_monitor_snapshot.MonitorSnapshotTest.test_operational_thresholds_fail_closed) ... ok
+test_proof_latency_all_zero_no_history_stays_ok (tests.test_monitor_snapshot.MonitorSnapshotTest.test_proof_latency_all_zero_no_history_stays_ok) ... ok
+test_proof_latency_distinguishes_no_history_from_unavailable (tests.test_monitor_snapshot.MonitorSnapshotTest.test_proof_latency_distinguishes_no_history_from_unavailable) ... ok
+test_proof_latency_thresholds_apply_across_endpoints (tests.test_monitor_snapshot.MonitorSnapshotTest.test_proof_latency_thresholds_apply_across_endpoints) ... ok
+test_proof_latency_unavailable_when_any_endpoint_lacks_valid_timing (tests.test_monitor_snapshot.MonitorSnapshotTest.test_proof_latency_unavailable_when_any_endpoint_lacks_valid_timing) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.038s
+
+OK

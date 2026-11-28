@@ -1,0 +1,32 @@
+384:error[E0425]: cannot find function `prctl` in crate `libc`
+385-    --> crates/node/src/main_parts/cli_dispatch_parts/group_05.rs:3615:23
+386-     |
+387-3615 |                 libc::prctl(libc::PR_SET_DUMPABLE, 0);
+388-     |                       ^^^^^ not found in `libc`
+389-
+390:error[E0425]: cannot find value `PR_SET_DUMPABLE` in crate `libc`
+391-    --> crates/node/src/main_parts/cli_dispatch_parts/group_05.rs:3615:35
+392-     |
+393-3615 |                 libc::prctl(libc::PR_SET_DUMPABLE, 0);
+394-     |                                   ^^^^^^^^^^^^^^^ not found in `libc`
+395-
+396:error[E0282]: type annotations needed
+397-   --> crates/node/src/rpc_read_cache.rs:706:60
+398-    |
+399-706 |             let read = receipts(options).map(|rows| (rows, None));
+400-    |                                                            ^^^^ cannot infer type of the type parameter `T` declared on the enum `Option`
+401-    |
+402-help: consider specifying the generic argument
+--
+407:error[E0282]: type annotations needed
+408-    --> crates/node/src/rpc_dispatch.rs:1768:60
+409-     |
+410-1768 |             let read = receipts(options).map(|rows| (rows, None));
+411-     |                                                            ^^^^ cannot infer type of the type parameter `T` declared on the enum `Option`
+412-     |
+413-help: consider specifying the generic argument
+--
+420:error: could not compile `postfiat-node` (bin "postfiat-node") due to 4 previous errors
+421-smoke_exit=101
+error: could not compile `postfiat-node` (bin "postfiat-node") due to 4 previous errors
+smoke_exit=101
