@@ -1,6 +1,0 @@
-{
-  "schema": "postfiat.reserve_quantity_policy_commitment_report.v1",
-  "adapter_kind": "monero-reserve-proof-v1",
-  "source_domain": "monero:mainnet",
-  "verifier_commitment": "03a4611a401edb8de6b45ec52e57c1a9d7593053e3dbd148428eb381da593e1d0247420bb8878f1e2b3adb8bce3ec76b"
-}

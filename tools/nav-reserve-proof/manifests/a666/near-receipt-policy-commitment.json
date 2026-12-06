@@ -1,6 +1,0 @@
-{
-  "schema": "postfiat.reserve_quantity_policy_commitment_report.v1",
-  "adapter_kind": "near-stake-receipt-bft-checkpoint-v1",
-  "source_domain": "near:mainnet",
-  "verifier_commitment": "50d5cde915919c7a34b403cb0250ddecb2a08a0688371d1beb8c0e0b44f3937b02801f4d6d2f61c548fd16d9b9c70802"
-}
