@@ -1,0 +1,110 @@
+PR603 anonymous public replay proof
+
+{
+  "observedAt": "2026-12-08T09:43:05.397345+00:00",
+  "download": {
+    "url": "https://raw.githubusercontent.com/citadelculture/postfiatl1v2/555a1e8a5832d73c2690071aa0f32eb0bc6f013c/evidence/pr603-session-hello-review/REPORT.txt",
+    "finalUrl": "https://raw.githubusercontent.com/citadelculture/postfiatl1v2/555a1e8a5832d73c2690071aa0f32eb0bc6f013c/evidence/pr603-session-hello-review/REPORT.txt",
+    "httpStatus": 200,
+    "authenticated": false,
+    "bytes": 341473,
+    "sha256": "a528e9f078c789e18afd6c434f8bd95ca8b30f2243f78151ed3e6027728fd711",
+    "expectedSha256": "a528e9f078c789e18afd6c434f8bd95ca8b30f2243f78151ed3e6027728fd711"
+  },
+  "embeddedFilesValidated": 56,
+  "sourceHashesValidated": 10,
+  "replay": {
+    "startedAt": "2026-12-08T09:43:02.136780+00:00",
+    "cwd": "downloaded-packet",
+    "command": [
+      "python3",
+      "replay.py"
+    ],
+    "exitCode": 0,
+    "stdout": "replay.stdout",
+    "stderr": "replay.stderr"
+  },
+  "review": {
+    "observedAt": "2026-12-08T09:41:45.085042+00:00",
+    "url": "https://api.github.com/repos/postfiatorg/postfiatl1v2/pulls/603/reviews/6237797928",
+    "finalUrl": "https://api.github.com/repos/postfiatorg/postfiatl1v2/pulls/603/reviews/6237797928",
+    "httpStatus": 200,
+    "authenticated": false,
+    "reviewId": 6237797928,
+    "state": "COMMENTED",
+    "author": "citadelculture",
+    "commitId": "6a3ec4222957ac023e8136cd95c6a3ce8b2182fc",
+    "htmlUrl": "https://github.com/postfiatorg/postfiatl1v2/pull/603#pullrequestreview-6237797928",
+    "bodyUtf8Bytes": 4761,
+    "bodySha256": "2aa7175a2c0905afff7a95514d9dbeae1819939c4a7c209e78adb70f81560624",
+    "responseSha256": "5c0d565c5a9c7d4f7d7af6f76050aeb05bddd509d6e5e7c27417592dc71015f6"
+  }
+}
+
+Replay driver (no authentication):
+#!/usr/bin/env python3
+import base64,datetime,gzip,hashlib,json,subprocess,urllib.request
+from pathlib import Path
+R=Path(__file__).resolve().parent
+url='https://raw.githubusercontent.com/citadelculture/postfiatl1v2/555a1e8a5832d73c2690071aa0f32eb0bc6f013c/evidence/pr603-session-hello-review/REPORT.txt'
+expected='a528e9f078c789e18afd6c434f8bd95ca8b30f2243f78151ed3e6027728fd711'
+req=urllib.request.Request(url,headers={'User-Agent':'anonymous-pr603-public-replay'})
+with urllib.request.urlopen(req,timeout=40) as response:
+    data=response.read();status=response.status;final=response.url
+actual=hashlib.sha256(data).hexdigest();assert actual==expected
+out=R/'public-replay';out.mkdir(exist_ok=True);(out/'REPORT.txt').write_bytes(data)
+packet=json.loads(data.decode().split('\n---BEGIN_PACKET_JSON---\n',1)[1]);root=out/'packet';root.mkdir(exist_ok=True)
+for name,item in packet['files'].items():
+    p=Path(name);assert not p.is_absolute() and '..' not in p.parts
+    raw=gzip.decompress(base64.b64decode(item['data']));assert len(raw)==item['bytes'];assert hashlib.sha256(raw).hexdigest()==item['sha256']
+    dest=root/p;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+sources=json.loads((root/'source-manifest.json').read_text())
+for item in sources:assert hashlib.sha256((root/item['path']).read_bytes()).hexdigest()==item['sha256']
+cmd=['python3','replay.py'];start=datetime.datetime.now(datetime.timezone.utc).isoformat()
+with (out/'replay.stdout').open('wb') as stdout,(out/'replay.stderr').open('wb') as stderr:
+    process=subprocess.run(cmd,cwd=root,stdout=stdout,stderr=stderr,timeout=120)
+record={'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'download':{'url':url,'finalUrl':final,'httpStatus':status,'authenticated':False,'bytes':len(data),'sha256':actual,'expectedSha256':expected},'embeddedFilesValidated':len(packet['files']),'sourceHashesValidated':len(sources),'replay':{'startedAt':start,'cwd':'downloaded-packet','command':cmd,'exitCode':process.returncode,'stdout':'replay.stdout','stderr':'replay.stderr'},'review':json.loads((root/'anonymous-review.json').read_text())}
+(R/'PUBLIC-REPLAY.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(record,indent=2));print((out/'replay.stdout').read_text()[-2000:]);print((out/'replay.stderr').read_text()[-2000:]);assert process.returncode==0
+
+Complete replay stdout (local path prefix only redacted):
+{"name": "rust-version", "command": ["rustc", "+1.95.0", "--version"], "exitCode": 0, "expectedExit": 0, "durationSeconds": 0.1091}
+{"name": "compile", "command": ["rustc", "+1.95.0", "--edition=2024", "--test", "<REVIEW_ROOT>/public-replay/packet/replay-output/extracted.rs", "-o", "<REVIEW_ROOT>/public-replay/packet/replay-output/guards"], "exitCode": 0, "expectedExit": 0, "durationSeconds": 0.6692}
+{"name": "guards", "command": ["<REVIEW_ROOT>/public-replay/packet/replay-output/guards", "--nocapture", "--test-threads=1"], "exitCode": 0, "expectedExit": 0, "durationSeconds": 0.3484}
+
+running 17 tests
+test both_clock_boundaries_and_u64_extremes ... ok
+test burst_fractional_refill_and_retry_after_rejection ... ok
+test capacity_refusal_does_not_allocate_bucket_or_spend ... ok
+test concurrent_first_arrivals_reach_verification_but_one_admits ... INTERLEAVING preverification_passes=8 admission_successes=1 crypto_executed=false
+ok
+test duplicate_does_not_spend_tokens ... ok
+test exact_expiry_is_still_replayed_then_removed ... ok
+test expired_memory_plus_wall_clock_rollback_can_readmit ... CLOCK_ASSUMPTION rollback_after_purge_allows_same_id=true
+ok
+test future_edge_retention_is_120_seconds ... ok
+test historical_peer_buckets_outlive_the_id_bound ... HISTORICAL_PEERS ids=1 expiry=1 buckets=1024 configured_id_cap=1
+ok
+test missing_fresh_and_self_sender_rejected ... ok
+test nonce_byte_length_ascii_and_case ... ok
+test refill_cap_peer_independence_and_rollback ... ok
+test saturated_expiry_never_wraps ... ok
+test schema_family_is_routed_but_only_v2_accepted ... ok
+test unauthenticated_prechecks_leave_all_state_empty ... ok
+test upstream_pure::per_peer_hello_rate_counts_admitted_hellos_only ... ok
+test upstream_pure::seen_hellos_are_bounded_and_expire_with_the_window ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+{"name": "expiry_boundary-compile", "command": ["rustc", "+1.95.0", "--edition=2024", "--test", "<REVIEW_ROOT>/public-replay/packet/replay-output/expiry_boundary.rs", "-o", "<REVIEW_ROOT>/public-replay/packet/replay-output/expiry_boundary"], "exitCode": 0, "expectedExit": 0, "durationSeconds": 0.2259}
+{"name": "expiry_boundary-negative", "command": ["<REVIEW_ROOT>/public-replay/packet/replay-output/expiry_boundary", "exact_expiry_is_still_replayed_then_removed", "--exact", "--nocapture"], "exitCode": 101, "expectedExit": 101, "durationSeconds": 0.283}
+{"name": "remember_id-compile", "command": ["rustc", "+1.95.0", "--edition=2024", "--test", "<REVIEW_ROOT>/public-replay/packet/replay-output/remember_id.rs", "-o", "<REVIEW_ROOT>/public-replay/packet/replay-output/remember_id"], "exitCode": 0, "expectedExit": 0, "durationSeconds": 0.2177}
+{"name": "remember_id-negative", "command": ["<REVIEW_ROOT>/public-replay/packet/replay-output/remember_id", "duplicate_does_not_spend_tokens", "--exact", "--nocapture"], "exitCode": 101, "expectedExit": 101, "durationSeconds": 0.2962}
+{"name": "consume_token-compile", "command": ["rustc", "+1.95.0", "--edition=2024", "--test", "<REVIEW_ROOT>/public-replay/packet/replay-output/consume_token.rs", "-o", "<REVIEW_ROOT>/public-replay/packet/replay-output/consume_token"], "exitCode": 0, "expectedExit": 0, "durationSeconds": 0.2131}
+{"name": "consume_token-negative", "command": ["<REVIEW_ROOT>/public-replay/packet/replay-output/consume_token", "burst_fractional_refill_and_retry_after_rejection", "--exact", "--nocapture"], "exitCode": 101, "expectedExit": 101, "durationSeconds": 0.3097}
+{"name": "freshness-compile", "command": ["rustc", "+1.95.0", "--edition=2024", "--test", "<REVIEW_ROOT>/public-replay/packet/replay-output/freshness.rs", "-o", "<REVIEW_ROOT>/public-replay/packet/replay-output/freshness"], "exitCode": 0, "expectedExit": 0, "durationSeconds": 0.211}
+{"name": "freshness-negative", "command": ["<REVIEW_ROOT>/public-replay/packet/replay-output/freshness", "both_clock_boundaries_and_u64_extremes", "--exact", "--nocapture"], "exitCode": 101, "expectedExit": 101, "durationSeconds": 0.3145}
+SOURCE_CONTRACTS 16 PASS; 2 deliberate binding mutations rejected
+RESULT 15 original guard tests + 2 unchanged author pure tests; 4 native mutations rejected; source-only binding/integration checks are NOT crypto or live-network tests.
+
+Complete replay stderr:
